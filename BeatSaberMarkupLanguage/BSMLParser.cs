@@ -106,7 +106,7 @@ namespace BeatSaberMarkupLanguage
                 }
                 else
                 {
-                    Logger.Log.Warn($"Registering type handler {typeHandlerType.FullName} for type {targetType.FullName} that is already handled by {otherTypeHandler.GetType().FullName}! This may lead to unexpected behaviour in the future if type handlers share attributes with the same name.");
+                    Logger.Log.Debug($"Registering type handler {typeHandlerType.FullName} for type {targetType.FullName} that is already handled by {otherTypeHandler.GetType().FullName}! This may lead to unexpected behaviour in the future if type handlers share attributes with the same name.");
                 }
             }
 
