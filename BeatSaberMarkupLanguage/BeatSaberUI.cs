@@ -74,9 +74,14 @@ namespace BeatSaberMarkupLanguage
         {
             get
             {
-                if (basicUIAudioManager == null)
+                // The menu and the gameplay each have their own, and the one of an inactive scene can't play sounds
+                if (basicUIAudioManager == null || !basicUIAudioManager.isActiveAndEnabled)
                 {
-                    basicUIAudioManager = Object.FindAnyObjectByType<BasicUIAudioManager>();
+                    BasicUIAudioManager active = Object.FindAnyObjectByType<BasicUIAudioManager>();
+                    if (active != null)
+                    {
+                        basicUIAudioManager = active;
+                    }
                 }
 
                 return basicUIAudioManager;
